@@ -1,0 +1,12 @@
+image: docker:latest
+
+services:
+  - docker:dind
+
+stages:
+  - build
+
+build-docker-image:
+  stage: build
+  script:
+    - docker build -t medical_project 
