@@ -4,9 +4,9 @@ from django.contrib.auth.models import AbstractUser
 class User(AbstractUser):
 
     ROLE_CHOISES = (
-        ('user','User'),
-        ('doctor','Doctor'),
-    )
+       ('user','User'),
+       ('doctor','Doctor'),
+      )
 
     role = models.CharField( max_length = 10 , choices = ROLE_CHOISES )
     phone = models.CharField( max_length = 20 , null = True , blank = True)

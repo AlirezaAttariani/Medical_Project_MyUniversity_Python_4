@@ -91,10 +91,10 @@ class CreateWorkDayView(APIView):
      def post(self, request):
         doctor = Doctor.objects.get(user=request.user)
 
-        # 1️⃣ حذف تمام ساعات کاری قبلی این پزشک
+        #  حذف تمام ساعات کاری قبلی این پزشک
         WorkDay.objects.filter(doctor=doctor).delete()
 
-        # 2️⃣ ساخت ساعت کاری جدید
+        #  ساخت ساعت کاری جدید
         WorkDay.objects.create(
             doctor=doctor,
             day_of_week=request.data.get('day_of_week'),

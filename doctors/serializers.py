@@ -30,7 +30,7 @@ class DoctorRegisterSerializer(serializers.Serializer):
             password=validated_data['password'],
             role='doctor',
             phone=validated_data['phone'],
-            medical_number=validated_data['medical_number']
+           medical_number=validated_data['medical_number']
         )
 
         # سپس رکورد Doctor بساز

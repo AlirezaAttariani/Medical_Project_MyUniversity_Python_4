@@ -23,12 +23,18 @@ class RegisterView(APIView):
 class LoginView(APIView):
 
     def post(self, request):
+        # احراز هویت کاربر 
         user = authenticate(
             username=request.data.get('username'),
             password=request.data.get('password')
         )
+
         if user:
+             # اگر کاربر از قبل توکن داشته باشد همان را برگرداند در صورت اینکه از حسابش خروج کرده باشد
+            # یک توکن جدید به آن بدهد  با استفاده از تایع 
+            #get_or_create
             token , created = Token.objects.get_or_create(user=user)
+
             return Response({'token': token.key})
         return Response({'error': 'Invalid credentials'}, status=400)
 

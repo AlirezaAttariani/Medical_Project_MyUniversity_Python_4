@@ -6,7 +6,7 @@ from .models import FavoriteDoctor
 class RegisterSerializer(serializers.ModelSerializer):
     class Meta :
         model = User
-        fields = ('username','password','role','phone','medical_number')
+        fields = ('username','password','phone','medical_number','role')  
         extra_kwargs = {'password':
                        {'write_only': True}}
 
